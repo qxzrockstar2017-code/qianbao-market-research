@@ -1,0 +1,63 @@
+<svg width="1120" height="760" viewBox="0 0 1120 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1120" height="760" rx="36" fill="#0C1328"/>
+  <circle cx="208" cy="158" r="190" fill="#78A6FF" opacity="0.16"/>
+  <circle cx="896" cy="184" r="230" fill="#7DF0C6" opacity="0.10"/>
+  <circle cx="824" cy="630" r="180" fill="#A78BFA" opacity="0.10"/>
+
+  <g filter="url(#shadow)">
+    <rect x="92" y="86" width="936" height="588" rx="28" fill="#111B33" stroke="#273757"/>
+  </g>
+
+  <rect x="132" y="126" width="856" height="64" rx="18" fill="#16223D" stroke="#2A3A5C"/>
+  <circle cx="164" cy="158" r="10" fill="#FF6B6B"/>
+  <circle cx="196" cy="158" r="10" fill="#FFD166"/>
+  <circle cx="228" cy="158" r="10" fill="#7DF0C6"/>
+  <rect x="282" y="145" width="288" height="26" rx="13" fill="#0B1020"/>
+  <text x="305" y="163" fill="#AEB8D4" font-size="15" font-family="Inter, Arial">qianbao.market/research</text>
+
+  <rect x="132" y="228" width="292" height="304" rx="24" fill="#0F1931" stroke="#293A5B"/>
+  <text x="164" y="274" fill="#EDF2FF" font-size="25" font-weight="700" font-family="Inter, Arial">Market Window</text>
+  <text x="164" y="310" fill="#AEB8D4" font-size="17" font-family="Inter, Arial">BTC/USD • 5 minutes</text>
+  <rect x="164" y="348" width="228" height="16" rx="8" fill="#233251"/>
+  <rect x="164" y="348" width="172" height="16" rx="8" fill="#78A6FF"/>
+  <text x="164" y="406" fill="#7DF0C6" font-size="42" font-weight="800" font-family="Inter, Arial">UP</text>
+  <text x="164" y="456" fill="#EDF2FF" font-size="60" font-weight="800" font-family="Inter, Arial">0.985</text>
+  <text x="164" y="494" fill="#AEB8D4" font-size="17" font-family="Inter, Arial">Best ask before settlement</text>
+
+  <rect x="472" y="228" width="248" height="304" rx="24" fill="#0F1931" stroke="#293A5B"/>
+  <text x="504" y="274" fill="#EDF2FF" font-size="25" font-weight="700" font-family="Inter, Arial">Oracle Source</text>
+  <path d="M596 330C641.287 330 678 366.713 678 412C678 457.287 641.287 494 596 494C550.713 494 514 457.287 514 412C514 366.713 550.713 330 596 330Z" fill="#121F3E" stroke="#78A6FF" stroke-width="3"/>
+  <path d="M552 422L582 452L644 374" stroke="#7DF0C6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="522" y="548" fill="#AEB8D4" font-size="17" font-family="Inter, Arial">Chainlink Data Streams</text>
+
+  <rect x="768" y="228" width="220" height="304" rx="24" fill="#0F1931" stroke="#293A5B"/>
+  <text x="800" y="274" fill="#EDF2FF" font-size="25" font-weight="700" font-family="Inter, Arial">Research</text>
+  <g stroke="#78A6FF" stroke-width="4" stroke-linecap="round">
+    <path d="M812 466V372"/>
+    <path d="M854 466V334"/>
+    <path d="M896 466V388"/>
+    <path d="M938 466V318"/>
+  </g>
+  <g fill="#7DF0C6">
+    <circle cx="812" cy="372" r="8"/>
+    <circle cx="854" cy="334" r="8"/>
+    <circle cx="896" cy="388" r="8"/>
+    <circle cx="938" cy="318" r="8"/>
+  </g>
+  <path d="M812 372L854 334L896 388L938 318" stroke="#7DF0C6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="800" y="548" fill="#AEB8D4" font-size="17" font-family="Inter, Arial">Settlement alignment</text>
+
+  <path d="M424 380H472" stroke="#40537A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M720 380H768" stroke="#40537A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M462 370L474 380L462 390" stroke="#40537A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M758 370L770 380L758 390" stroke="#40537A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="132" y="574" width="856" height="52" rx="18" fill="#16223D" stroke="#2A3A5C"/>
+  <text x="164" y="607" fill="#AEB8D4" font-size="17" font-family="Inter, Arial">Read-only data infrastructure • No custody • No financial advice • No automated execution</text>
+
+  <defs>
+    <filter id="shadow" x="60" y="62" width="1000" height="652" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+</svg>

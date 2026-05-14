@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Qianbao Market Research is a read-only research project focused on Polymarket crypto prediction market data, wallet behavior, and oracle settlement-source verification." />
+  <title>Qianbao Market Research</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --panel: #121a2f;
+      --panel2: #17213a;
+      --text: #edf2ff;
+      --muted: #aeb8d4;
+      --line: #293654;
+      --accent: #78a6ff;
+      --accent2: #7df0c6;
+      --warn: #ffd166;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(180deg, rgba(8,13,29,.2), var(--bg) 52rem),
+        radial-gradient(circle at 16% 8%, rgba(120,166,255,.24), transparent 30rem),
+        radial-gradient(circle at 84% 13%, rgba(125,240,198,.15), transparent 28rem),
+        radial-gradient(circle at 52% 80%, rgba(167,139,250,.10), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7,11,24,.72);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .02em; }
+    .brand img { width: 38px; height: 38px; }
+    .navlinks { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+    .hero { padding: 72px 0 46px; }
+    .hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; align-items: center; gap: 42px; }
+    .eyebrow { color: var(--accent2); font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: .98; margin: 16px 0 22px; letter-spacing: -0.055em; }
+    .lead { color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); max-width: 720px; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255,255,255,.06); color: var(--text); font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0,0,0,.12);
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), #5d7cff); border-color: transparent; color: white; }
+    .hero-card {
+      position: relative;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 32px 90px rgba(0,0,0,.35);
+      background: rgba(255,255,255,.04);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,.14), transparent 35%, transparent 65%, rgba(125,240,198,.08));
+      pointer-events: none;
+    }
+    section { padding: 42px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 18px; }
+    .section-head p { max-width: 650px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.105);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+    }
+    .card.lift { transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .card.lift:hover { transform: translateY(-4px); border-color: rgba(125,240,198,.26); background: linear-gradient(180deg, rgba(255,255,255,.095), rgba(255,255,255,.045)); }
+    .icon {
+      width: 46px; height: 46px; border-radius: 15px;
+      display: grid; place-items: center; margin-bottom: 15px;
+      background: linear-gradient(135deg, rgba(120,166,255,.22), rgba(125,240,198,.14));
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 22px;
+    }
+    h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.035em; }
+    h3 { margin: 0 0 8px; font-size: 19px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
+    li { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .tagrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .tag { border: 1px solid var(--line); color: var(--muted); padding: 7px 10px; border-radius: 999px; font-size: 13px; background: rgba(255,255,255,.04); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+    .stat { padding: 16px; border-radius: 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); }
+    .stat strong { display: block; font-size: 25px; color: var(--text); line-height: 1.1; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .wide-visual { border-radius: 28px; border: 1px solid rgba(255,255,255,.12); overflow: hidden; box-shadow: 0 26px 80px rgba(0,0,0,.24); background: rgba(255,255,255,.04); }
+    .notice { border-left: 4px solid var(--warn); background: rgba(255,209,102,.08); }
+    .chainlink-panel { display: grid; grid-template-columns: 1fr .82fr; gap: 22px; align-items: center; }
+    .mini-list { display: grid; gap: 12px; }
+    .mini-item { padding: 14px 16px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.045); border-radius: 16px; color: var(--muted); }
+    footer { padding: 42px 0 56px; color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); margin-top: 36px; }
+    code { color: var(--accent2); background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 7px; }
+    @media (max-width: 940px) {
+      .hero-grid, .chainlink-panel { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .grid, .grid.two { grid-template-columns: 1fr; }
+      nav { align-items: flex-start; flex-direction: column; }
+      .hero { padding-top: 42px; }
+      .section-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand"><img src="assets/logo.svg" alt="Qianbao Market Research logo" /> Qianbao Market Research</div>
+        <div class="navlinks">
+          <a href="#overview">Overview</a>
+          <a href="#research">Research</a>
+          <a href="#data">Data Layer</a>
+          <a href="#chainlink">Chainlink Use Case</a>
+          <a href="#safety">Safety</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Read-only market data research</div>
+          <h1>Polymarket crypto prediction market data research.</h1>
+          <p class="lead">
+            Qianbao Market Research studies Polymarket crypto prediction markets, wallet behavior,
+            market data quality, and oracle settlement-source alignment for short-duration Up/Down markets.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#chainlink">Chainlink Data Streams Use Case</a>
+            <a class="btn" href="#safety">Safety & Scope</a>
+          </div>
+          <div class="tagrow">
+            <span class="tag">Polymarket research</span>
+            <span class="tag">Crypto Up/Down markets</span>
+            <span class="tag">Oracle data alignment</span>
+            <span class="tag">Backtesting infrastructure</span>
+            <span class="tag">Read-only integration</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="assets/hero-visual.svg" alt="Research dashboard illustration for Polymarket and Chainlink data alignment" />
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="wrap grid two">
+        <div class="card lift">
+          <div class="icon">◇</div>
+          <h2>Project Overview</h2>
+          <p class="muted">
+            Qianbao Market Research is a research-only data project focused on analyzing crypto prediction
+            markets and wallet behavior on Polymarket. The project emphasizes clean data pipelines,
+            settlement-source verification, and reproducible research workflows.
+          </p>
+        </div>
+        <div class="card lift">
+          <div class="icon">⏱</div>
+          <h2>Current Focus</h2>
+          <p class="muted">
+            The current research focus is short-duration crypto Up/Down markets, including BTC/USD,
+            ETH/USD, SOL/USD, and DOGE/USD 5-minute and 15-minute markets. The goal is to improve
+            market data alignment and backtest accuracy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Research areas</div>
+            <h2>Clean, verifiable market research infrastructure.</h2>
+          </div>
+          <p class="muted">The project separates raw data collection, standardized market snapshots, and strategy research so each component can be independently tested.</p>
+        </div>
+        <div class="grid">
+          <div class="card lift">
+            <div class="icon">📊</div>
+            <h3>Market Data Quality</h3>
+            <p class="muted">Collecting and normalizing order book, market metadata, outcome token, and timestamped price data.</p>
+          </div>
+          <div class="card lift">
+            <div class="icon">👛</div>
+            <h3>Wallet Behavior Analysis</h3>
+            <p class="muted">Studying public Polymarket wallet behavior patterns, position timing, and market selection.</p>
+          </div>
+          <div class="card lift">
+            <div class="icon">🔗</div>
+            <h3>Settlement-Source Alignment</h3>
+            <p class="muted">Comparing market windows with official oracle data sources to validate outcomes and reduce data ambiguity.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>5m / 15m</strong><span>Short-duration markets</span></div>
+          <div class="stat"><strong>BTC / ETH</strong><span>Primary research pairs</span></div>
+          <div class="stat"><strong>Read-only</strong><span>No custody or execution</span></div>
+          <div class="stat"><strong>Oracle-first</strong><span>Settlement-source verification</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Unified data layer</div>
+            <h2>One data layer, many possible research strategies.</h2>
+          </div>
+          <p class="muted">The data layer provides facts only: markets, tokens, books, oracle timestamps, and health diagnostics. Strategy logic remains separate.</p>
+        </div>
+        <div class="wide-visual">
+          <img src="assets/data-flow.svg" alt="Data flow from Polymarket and Chainlink into a unified read-only research data layer" />
+        </div>
+      </div>
+    </section>
+
+    <section id="chainlink">
+      <div class="wrap">
+        <div class="card chainlink-panel">
+          <div>
+            <div class="eyebrow">Oracle settlement verification</div>
+            <h2>Chainlink Data Streams Use Case</h2>
+            <p class="muted">
+              Polymarket crypto Up/Down markets may reference Chainlink Data Streams as their official
+              settlement data source. Qianbao Market Research is requesting read-only Chainlink Data Streams
+              access to verify official settlement-source prices and align market start/end windows with
+              oracle timestamps.
+            </p>
+          </div>
+          <div class="mini-list">
+            <div class="mini-item">Retrieve BTC/USD, ETH/USD, SOL/USD, and DOGE/USD reports.</div>
+            <div class="mini-item">Align 5-minute and 15-minute windows with official oracle timestamps.</div>
+            <div class="mini-item">Validate historical and real-time Up/Down market outcomes.</div>
+            <div class="mini-item">Improve research-grade backtests and data quality checks.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="wrap grid two">
+        <div class="card notice">
+          <div class="icon">✓</div>
+          <h2>Safety & Scope</h2>
+          <p class="muted">
+            This project is read-only at this stage. It does not custody user funds, does not provide
+            financial advice, and does not execute trades on behalf of users.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon">🛡</div>
+          <h2>Compliance Posture</h2>
+          <ul>
+            <li>No private keys are stored on this website.</li>
+            <li>No public trading service is offered.</li>
+            <li>No user deposits or custody are involved.</li>
+            <li>All research outputs require independent validation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="card">
+          <div class="icon">✉</div>
+          <h2>Contact</h2>
+          <p class="muted">
+            For data access and research collaboration inquiries, contact:
+            <code>qraini52@gmail.com</code>
+          </p>
+          <p class="muted">
+            This placeholder contact address should be replaced before publication.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Qianbao Market Research. Research-only. No financial advice.</p>
+    </div>
+  </footer>
+</body>
+</html>
